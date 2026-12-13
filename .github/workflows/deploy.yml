@@ -2,7 +2,7 @@ name: Deploy to Cloud Run
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - application/website-next/**
       - .github/workflows/deploy.yml
