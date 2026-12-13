@@ -4,7 +4,7 @@
 
 # Ramadhan
 
-**Nationaliteit:** Indonesisch | **E-mail:** [ramiqcom@gmail.com](mailto:ramiqcom@gmail.com) | **Website:** [github.com/ramiqcom](https://github.com/ramiqcom) | **LinkedIn:** [linkedin.com/in/ramiqcom](https://linkedin.com/in/ramiqcom) | **YouTube:** [youtube.com/@ramiqcom](https://www.youtube.com/@ramiqcom) | **Adres:** Groningen, Nederland (thuis)
+**Nationaliteit:** Indonesisch | **E-mail:** [ramiqcom@gmail.com](mailto:ramiqcom@gmail.com) | **Website:** [ramiqcom.xyz](https://ramiqcom.xyz) | **GitHub:** [github.com/ramiqcom](https://github.com/ramiqcom) | **LinkedIn:** [linkedin.com/in/ramiqcom](https://linkedin.com/in/ramiqcom) | **YouTube:** [youtube.com/@ramiqcom](https://www.youtube.com/@ramiqcom) | **Adres:** Groningen, Nederland (thuis)
 {.contact}
 
 ![ramiqcom](../brand/logos/ramiqcom-mark.svg)
@@ -14,7 +14,7 @@
 
 ## Over mij
 
-GIScience-enthousiast. Ervaren in GeoAI-modellering van landbedekking, bossen, biomassa en overstromingen. Gedreven in het ontwikkelen van geospatiale en aardobservatieoplossingen met open-sourcesoftware. Ik maak geospatiale tutorials op mijn YouTube-kanaal. In mijn vrije tijd speel ik Cities: Skylines II en Stellaris.
+GIScience-enthousiast. Ervaren in GeoAI-modellering van landbedekking, bossen, biomassa en overstromingen. Gedreven in het ontwikkelen van geospatiale en aardobservatieoplossingen met open-sourcesoftware. Ik maak geospatiale tutorials op mijn YouTube-kanaal. In mijn vrije tijd speel ik basketbal en de pc-games Cities: Skylines II en Stellaris.
 
 ## Werkervaring
 

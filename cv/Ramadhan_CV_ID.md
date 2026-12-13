@@ -4,7 +4,7 @@
 
 # Ramadhan
 
-**Kewarganegaraan:** Indonesia | **Email:** [ramiqcom@gmail.com](mailto:ramiqcom@gmail.com) | **Situs web:** [github.com/ramiqcom](https://github.com/ramiqcom) | **LinkedIn:** [linkedin.com/in/ramiqcom](https://linkedin.com/in/ramiqcom) | **YouTube:** [youtube.com/@ramiqcom](https://www.youtube.com/@ramiqcom) | **Alamat:** Groningen, Belanda (rumah)
+**Kewarganegaraan:** Indonesia | **Email:** [ramiqcom@gmail.com](mailto:ramiqcom@gmail.com) | **Situs web:** [ramiqcom.xyz](https://ramiqcom.xyz) | **GitHub:** [github.com/ramiqcom](https://github.com/ramiqcom) | **LinkedIn:** [linkedin.com/in/ramiqcom](https://linkedin.com/in/ramiqcom) | **YouTube:** [youtube.com/@ramiqcom](https://www.youtube.com/@ramiqcom) | **Alamat:** Groningen, Belanda (rumah)
 {.contact}
 
 ![ramiqcom](../brand/logos/ramiqcom-mark.svg)
@@ -14,7 +14,7 @@
 
 ## Tentang saya
 
-Penggemar GIScience. Berpengalaman dalam pemodelan GeoAI untuk tutupan lahan, kehutanan, biomassa, dan banjir. Bersemangat mengembangkan solusi geospasial dan observasi bumi dengan perangkat lunak sumber terbuka. Mengelola kanal YouTube tutorial geospasial. Di waktu luang, saya bermain Cities: Skylines II dan Stellaris.
+Penggemar GIScience. Berpengalaman dalam pemodelan GeoAI untuk tutupan lahan, kehutanan, biomassa, dan banjir. Bersemangat mengembangkan solusi geospasial dan observasi bumi dengan perangkat lunak sumber terbuka. Mengelola kanal YouTube tutorial geospasial. Di waktu luang, saya bermain bola basket serta gim PC Cities: Skylines II dan Stellaris.
 
 ## Pengalaman kerja
 

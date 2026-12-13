@@ -4,7 +4,7 @@
 
 # Ramadhan
 
-**Nationality:** Indonesian | **Email:** [ramiqcom@gmail.com](mailto:ramiqcom@gmail.com) | **Website:** [github.com/ramiqcom](https://github.com/ramiqcom) | **LinkedIn:** [linkedin.com/in/ramiqcom](https://linkedin.com/in/ramiqcom) | **YouTube:** [youtube.com/@ramiqcom](https://www.youtube.com/@ramiqcom) | **Address:** Groningen, Netherlands (Home)
+**Nationality:** Indonesian | **Email:** [ramiqcom@gmail.com](mailto:ramiqcom@gmail.com) | **Website:** [ramiqcom.xyz](https://ramiqcom.xyz) | **GitHub:** [github.com/ramiqcom](https://github.com/ramiqcom) | **LinkedIn:** [linkedin.com/in/ramiqcom](https://linkedin.com/in/ramiqcom) | **YouTube:** [youtube.com/@ramiqcom](https://www.youtube.com/@ramiqcom) | **Address:** Groningen, Netherlands (Home)
 {.contact}
 
 ![ramiqcom](../brand/logos/ramiqcom-mark.svg)
@@ -14,7 +14,7 @@
 
 ## About me
 
-A GIScience enthusiast. Experienced in land cover, forestry, biomass, and flood GeoAI modelling. Passionate in developing geospatial and earth observation solutions using open-source software. Running a geospatial tutorial YouTube channel. My free time is spent playing Cities Skylines II and Stellaris.
+A GIScience enthusiast. Experienced in land cover, forestry, biomass, and flood GeoAI modelling. Passionate in developing geospatial and earth observation solutions using open-source software. Running a geospatial tutorial YouTube channel. In my free time I play basketball and the PC games Cities: Skylines II and Stellaris.
 
 ## Work experience
 
