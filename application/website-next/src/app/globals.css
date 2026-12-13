@@ -629,9 +629,13 @@ code,
   background: var(--surface-raised);
 }
 
-.map-canvas {
+/* Two classes, so it wins over maplibre-gl.css, whose .maplibregl-map sets
+   position: relative and would collapse the map to zero height. */
+.map-frame .map-canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .map-status {

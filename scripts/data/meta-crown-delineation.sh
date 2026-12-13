@@ -12,6 +12,8 @@
 # Needs: git, uv (https://docs.astral.sh/uv/), GDAL (or Docker), gcloud.
 # Usage: DATA_BUCKET=my-portfolio-data ./meta-crown-delineation.sh
 # To map another area, set ROI to a vector file; it replaces the sample ROI.
+# REPO_DIR=/path/to/meta-crown-delineation skips the clone and the notebook and
+# publishes the outputs already in that checkout.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -19,20 +21,27 @@ SLUG=meta-crown-delineation
 META_VERSION="${META_VERSION:-v2}"
 
 enter_work_dir "$SLUG"
-clone_repo meta-crown-delineation repo
+if [[ -n "${REPO_DIR:-}" ]]; then
+  # Use the outputs of a checkout where the notebook has already run.
+  log "Use the outputs in $REPO_DIR"
+  mkdir -p repo/output
+  cp "$REPO_DIR/output/meta_chm_${META_VERSION}_mosaic.tif" "$REPO_DIR/output/tree_crowns.geojson" repo/output/
+else
+  clone_repo meta-crown-delineation repo
 
-if [[ -n "${ROI:-}" ]]; then
-  rm -f repo/input/*
-  cp "$ROI" repo/input/
+  if [[ -n "${ROI:-}" ]]; then
+    rm -f repo/input/*
+    cp "$ROI" repo/input/
+  fi
+
+  log "Run the notebook"
+  (
+    cd repo
+    uv sync
+    uv run jupyter nbconvert --to notebook --execute crown_delineation.ipynb \
+      --output executed.ipynb --ExecutePreprocessor.timeout=3600
+  )
 fi
-
-log "Run the notebook"
-(
-  cd repo
-  uv sync
-  uv run jupyter nbconvert --to notebook --execute crown_delineation.ipynb \
-    --output executed.ipynb --ExecutePreprocessor.timeout=3600
-)
 
 chm="repo/output/meta_chm_${META_VERSION}_mosaic.tif"
 crowns=repo/output/tree_crowns.geojson

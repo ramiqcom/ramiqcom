@@ -136,7 +136,10 @@ export default function ProjectMap({ slug, config, text }: Props) {
       // One layer object: COGLayer keeps its tiles as long as `source` stays the same.
       let layer = makeLayer(opacity);
       const overlay = new MapboxOverlay({
-        interleaved: true,
+        // Not interleaved: @deck.gl/mapbox 9.4 reads map.transform in that mode,
+        // which MapLibre 6 no longer exposes, so every frame threw. Overlaid,
+        // deck draws on its own canvas above the basemap.
+        interleaved: false,
         layers: [layer],
         onError: (error) => {
           setStatus('error');

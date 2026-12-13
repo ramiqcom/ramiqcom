@@ -12,33 +12,42 @@
 # Needs: git, Docker with Compose, GDAL (or Docker), gcloud, and a free NASA
 # FIRMS MAP_KEY: https://firms.modaps.eosdis.nasa.gov/api/map_key/
 # Usage: DATA_BUCKET=my-portfolio-data FIRMS_MAP_KEY=... ./forest-fire-mapping-tutorial.sh
+# REPO_DIR=/path/to/forest-fire-mapping-tutorial skips the run (and the MAP_KEY)
+# and publishes the newest grid already in that checkout.
 # Optional: COUNTRY, PROVINCES, AOI_NAME, AOI_TITLE, START_DATE, END_DATE (see the tutorial).
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
-: "${FIRMS_MAP_KEY:?Set FIRMS_MAP_KEY}"
+[[ -n "${REPO_DIR:-}" ]] || : "${FIRMS_MAP_KEY:?Set FIRMS_MAP_KEY}"
 
 SLUG=forest-fire-mapping-tutorial
 NAME=fire_alert_count
 
 enter_work_dir "$SLUG"
-clone_repo forest-fire-mapping-tutorial repo
+if [[ -n "${REPO_DIR:-}" ]]; then
+  # Use the grid of a checkout where steps 1 and 2 have already run.
+  log "Use the grid in $REPO_DIR"
+  mkdir -p repo/output/firms_grid
+  cp "$(ls -t "$REPO_DIR"/output/firms_grid/*.tif | head -n 1)" repo/output/firms_grid/
+else
+  clone_repo forest-fire-mapping-tutorial repo
 
-log "Configure the tutorial"
-cp repo/.env.example repo/.env
-for var in FIRMS_MAP_KEY COUNTRY PROVINCES AOI_NAME AOI_TITLE START_DATE END_DATE; do
-  if [[ -n "${!var:-}" ]]; then
-    sed -i "/^$var=/d" repo/.env
-    printf '%s="%s"\n' "$var" "${!var}" >>repo/.env
-  fi
-done
+  log "Configure the tutorial"
+  cp repo/.env.example repo/.env
+  for var in FIRMS_MAP_KEY COUNTRY PROVINCES AOI_NAME AOI_TITLE START_DATE END_DATE; do
+    if [[ -n "${!var:-}" ]]; then
+      sed -i "/^$var=/d" repo/.env
+      printf '%s="%s"\n' "$var" "${!var}" >>repo/.env
+    fi
+  done
 
-log "Run steps 1 and 2"
-(
-  cd repo
-  docker compose build
-  docker compose run --rm firms
-  docker compose run --rm firms_grid
-)
+  log "Run steps 1 and 2"
+  (
+    cd repo
+    docker compose build
+    docker compose run --rm firms
+    docker compose run --rm firms_grid
+  )
+fi
 
 grid="$(ls -t repo/output/firms_grid/*.tif 2>/dev/null | head -n 1)"
 [[ -n "$grid" ]] || { echo "The tutorial did not write a grid in repo/output/firms_grid/" >&2; exit 1; }
