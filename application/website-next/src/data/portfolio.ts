@@ -688,5 +688,5 @@ export const contacts = [
   { label: 'ORCID', href: 'https://orcid.org/0009-0006-9501-9071' },
   { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Ramadhan_Ramadhan7' },
   { label: 'Steam', href: 'https://steamcommunity.com/id/ramiqcom' },
-];
+] as const;
 

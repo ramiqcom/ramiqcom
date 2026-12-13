@@ -2,12 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import profileImage from '@/image/IMG_20241120_113504.jpg';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ContactLinks from '@/components/ContactLinks';
 import Logo from '@/components/Logo';
 import PersonalTabs from '@/components/PersonalTabs';
 import PlaceMap from '@/components/PlaceMap';
 import { backgroundIntro, places } from '@/data/background';
 import { books, politics } from '@/data/personal';
-import { contacts, links, papers, videos } from '@/data/portfolio';
+import { links, papers, videos } from '@/data/portfolio';
 import { getProfile, getProjects } from '@/i18n/portfolio';
 import type { Locale } from '@/i18n/types';
 import { getUi, localePath } from '@/i18n/ui';
@@ -17,13 +18,13 @@ export default function HomePage({ locale }: { locale: Locale }) {
   const profile = getProfile(locale);
   const projects = getProjects(locale);
   const navigation = [
+    { label: t.nav.contact, href: '#contact' },
     { label: t.nav.about, href: '#about' },
     { label: t.nav.personal, href: '#personal' },
     { label: t.nav.projects, href: '#projects' },
     { label: t.nav.research, href: '#research' },
     { label: t.nav.videos, href: '#videos' },
     { label: t.nav.background, href: '#background' },
-    { label: t.nav.contact, href: '#contact' },
   ];
 
   return (
@@ -75,6 +76,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
             height={320}
             priority
           />
+        </section>
+
+        <section id='contact' className='container contact'>
+          <h2>{t.getInTouch}</h2>
+          <ContactLinks />
         </section>
 
         <section id='about' className='container section'>
@@ -245,18 +251,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </section>
       </main>
 
-      <footer id='contact' className='site-footer'>
+      <footer className='site-footer'>
         <div className='container'>
-          <h2>{t.getInTouch}</h2>
-          <ul className='contacts'>
-            {contacts.map((contact) => (
-              <li key={contact.label}>
-                <a href={contact.href} target='_blank' rel='noreferrer'>
-                  {contact.label}
-                </a>
-              </li>
-            ))}
-          </ul>
           <p className='muted'>
             © {new Date().getFullYear()} {profile.name}
           </p>
