@@ -15,9 +15,6 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REGISTRY_REPOSITORY }}/${{ vars.CLOUD_RUN_SERVICE }}
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -28,22 +25,13 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - uses: google-github-actions/setup-gcloud@v2
-
-      - name: Configure Docker for Artifact Registry
-        run: gcloud auth configure-docker "${{ vars.GCP_REGION }}-docker.pkg.dev" --quiet
-
-      - name: Build and push image
-        run: |
-          docker build -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:latest" application/website-next
-          docker push --all-tags "$IMAGE"
-
       - id: deploy
         uses: google-github-actions/deploy-cloudrun@v2
         with:
           service: ${{ vars.CLOUD_RUN_SERVICE }}
           region: ${{ vars.GCP_REGION }}
-          image: ${{ env.IMAGE }}:${{ github.sha }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          source: application/website-next
           flags: --allow-unauthenticated --port=3000
 
       - name: Show URL

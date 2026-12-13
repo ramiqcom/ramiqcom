@@ -6,11 +6,13 @@ My work combines satellite imagery and open-source geospatial tools, including P
 
 ## Recent projects
 
-- [Deep learning land cover classification](https://github.com/ramiqcom/deep-learning-lc-unet) — a U-Net notebook for classifying satellite imagery.
-- [Indonesia Land Cover and Above-Ground Biomass](https://github.com/ramiqcom/indonesia-biomass) — an application to visualize and analyze Indonesia's land cover and aboveground biomass maps.
+- [Tree crown delineation from Meta canopy height](https://github.com/ramiqcom/meta-crown-delineation): a notebook that delineates individual tree crowns and treetops from Meta's global 1 m canopy height map with a marker-controlled watershed.
+- [Forest fire mapping with NASA FIRMS](https://github.com/ramiqcom/forest-fire-mapping-tutorial): a tutorial that turns NASA FIRMS fire alerts into 1 km fire maps by province and district, combined with forest cover.
+- [Deep learning land cover classification](https://github.com/ramiqcom/deep-learning-lc-unet): a U-Net notebook for classifying satellite imagery.
+- [Indonesia Land Cover and Above-Ground Biomass](https://github.com/ramiqcom/indonesia-biomass): an application to visualize and analyze Indonesia's land cover and aboveground biomass maps.
 - [Oil palm mapping with Sentinel-1 RTC in Python](https://github.com/ramiqcom/oil-palm-papua).
-- [Hansen Global Forest Change map server](https://github.com/ramiqcom/hansen-global-forest-change) — a web map using Cloud Optimized GeoTIFFs and GDAL.
-- [Remote sensing with Python](https://github.com/ramiqcom/remote-sensing-python) — scripts and notebooks for remote sensing analysis.
+- [Hansen Global Forest Change map server](https://github.com/ramiqcom/hansen-global-forest-change): a web map using Cloud Optimized GeoTIFFs and GDAL.
+- [Remote sensing with Python](https://github.com/ramiqcom/remote-sensing-python): scripts and notebooks for remote sensing analysis.
 
 ## Selected research
 

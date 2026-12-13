@@ -44,6 +44,20 @@ export const profile = {
 
 export const projects: Project[] = [
   {
+    title: 'Tree Crown Delineation from Meta Canopy Height',
+    description:
+      "A notebook that delineates individual tree crowns and treetops in any area from Meta's global 1 m canopy height map with a marker-controlled watershed.",
+    tags: ['Python', 'Canopy height', 'Tree crowns'],
+    repo: 'https://github.com/ramiqcom/meta-crown-delineation',
+  },
+  {
+    title: 'Forest Fire Mapping with NASA FIRMS',
+    description:
+      'A tutorial that turns NASA FIRMS fire alerts into 1 km fire maps by province and district, combined with forest cover.',
+    tags: ['Python', 'NASA FIRMS', 'Forest fire'],
+    repo: 'https://github.com/ramiqcom/forest-fire-mapping-tutorial',
+  },
+  {
     title: 'Indonesia Land Cover and Biomass',
     description:
       "An application to visualize and analyze Indonesia's land cover and aboveground biomass maps.",
