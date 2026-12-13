@@ -5,7 +5,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ContactLinks from '@/components/ContactLinks';
 import Logo from '@/components/Logo';
 import PersonalTabs from '@/components/PersonalTabs';
-import PlaceMap from '@/components/PlaceMap';
+import PlaceTimeline from '@/components/PlaceTimeline';
 import { backgroundIntro, places } from '@/data/background';
 import { books, politics } from '@/data/personal';
 import { links, papers, videos } from '@/data/portfolio';
@@ -236,18 +236,16 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <section id='background' className='container section'>
           <h2>{t.nav.background}</h2>
           <p className='lead'>{backgroundIntro[locale]}</p>
-          <ol className='places'>
-            {places.map((place) => (
-              <li key={place.name} className='place'>
-                <div className='place-text'>
-                  <p className='eyebrow'>{place.stage[locale]}</p>
-                  <h3>{place.name}</h3>
-                  <p className='muted'>{place.area[locale]}</p>
-                </div>
-                <PlaceMap coordinates={place.coordinates} zoom={place.zoom} label={t.mapOf(place.name)} />
-              </li>
-            ))}
-          </ol>
+          <PlaceTimeline
+            steps={places.map((place) => ({
+              stage: place.stage[locale],
+              name: place.name,
+              area: place.area[locale],
+              coordinates: place.coordinates,
+              zoom: place.zoom,
+              mapLabel: t.mapOf(place.name),
+            }))}
+          />
         </section>
       </main>
 

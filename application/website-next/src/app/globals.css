@@ -755,37 +755,120 @@ code,
   }
 }
 
-/* Background: one small map per place */
-.places {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
+/* Background: scroll-driven timeline with one sticky map */
+.timeline {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
 }
-.place {
+.timeline-map-wrap {
+  order: 2;
+  position: sticky;
+  top: calc(var(--header-height, 4rem) + 1rem);
+  align-self: start;
+  height: calc(100vh - var(--header-height, 4rem) - 2rem);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
+}
+.timeline-map {
+  width: 100%;
+  height: 100%;
+}
+.timeline-caption {
+  position: absolute;
+  left: 0.75rem;
+  max-width: calc(100% - 4.5rem);
+  top: 0.75rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  pointer-events: none;
+}
+.timeline-steps {
+  order: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--border);
+}
+.timeline-step {
+  position: relative;
+  min-height: 70vh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  opacity: 0.45;
+  transition: opacity 0.3s;
 }
-.place-text {
-  padding: 1rem 1.25rem 0.75rem;
+.timeline-step:first-child {
+  min-height: 45vh;
+  justify-content: flex-start;
+  padding-top: 1rem;
 }
-.place-text h3 {
+.timeline-step:last-child {
+  min-height: 60vh;
+}
+.timeline-step.active {
+  opacity: 1;
+}
+.timeline-step::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.5rem - 7px);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+}
+.timeline-step:first-child::before {
+  top: 1.6rem;
+}
+.timeline-step.active::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.timeline-step h3 {
   margin: 0.25rem 0;
 }
-.place-text p {
+.timeline-step p {
   margin: 0;
 }
-.place-map {
-  height: 220px;
-  width: 100%;
+.timeline-marker {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  opacity: 0.55;
+}
+.timeline-marker.active {
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 @media (max-width: 720px) {
-  .places {
+  .timeline {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .timeline-map-wrap {
+    order: 0;
+    top: calc(var(--header-height, 4rem) + 0.5rem);
+    height: 40vh;
+    z-index: 1;
+  }
+  .timeline-step {
+    min-height: 55vh;
+  }
+  .timeline-step:first-child {
+    min-height: 40vh;
   }
 }
