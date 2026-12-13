@@ -87,7 +87,7 @@ export const profile = {
   ],
 };
 
-const KLHK_CLASSES = [
+export const KLHK_CLASSES = [
   { color: '#006400', label: 'Primary dryland forest' },
   { color: '#228B22', label: 'Secondary dryland forest' },
   { color: '#4B0082', label: 'Primary mangrove forest' },
@@ -687,12 +687,6 @@ export const contacts = [
   { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=TAZp-ggAAAAJ&hl=en' },
   { label: 'ORCID', href: 'https://orcid.org/0009-0006-9501-9071' },
   { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Ramadhan_Ramadhan7' },
+  { label: 'Steam', href: 'https://steamcommunity.com/id/ramiqcom' },
 ];
 
-export const navigation = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Research', href: '#research' },
-  { label: 'Videos', href: '#videos' },
-  { label: 'Contact', href: '#contact' },
-];

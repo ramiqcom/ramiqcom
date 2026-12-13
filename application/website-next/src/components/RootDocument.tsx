@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
-import './globals.css';
+import type { Locale } from '@/i18n/types';
+import { alternates, getUi } from '@/i18n/ui';
+import '@/app/globals.css';
 
 // Brand type: IBM Plex Sans for text, IBM Plex Mono for data. Self-hosted by
 // next/font at build time.
@@ -17,10 +19,15 @@ const mono = IBM_Plex_Mono({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: `Ramadhan | Earth Observation and GeoAI`,
-  description: `Portfolio of Ramadhan (ramiqcom): Earth observation and GeoAI for forests and floods. Projects, research papers and tutorials.`,
-};
+export function siteMetadata(locale: Locale): Metadata {
+  const t = getUi(locale);
+  return {
+    metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+    title: t.metaTitle,
+    description: t.metaDescription,
+    alternates: alternates(locale),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -29,13 +36,13 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/**
+ * The <html> of every page. Each language has its own root layout (app/(en)
+ * and app/[lang]) so that <html lang> matches the page.
+ */
+export default function RootDocument({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang='en' className={`${sans.variable} ${mono.variable}`}>
+    <html lang={locale} className={`${sans.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -11,6 +11,18 @@ This joins the sections in file name order (`00-header.md`, `01-about-me.md`, ..
 
 The build also writes `Ramadhan_CV.md`, the joined Markdown that the PDF is made from. Do not edit it; edit `sections/`.
 
+## Languages
+
+The CV exists in English ([`sections/`](sections/), the source), Dutch ([`sections-nl/`](sections-nl/)) and Indonesian ([`sections-id/`](sections-id/)). Each folder has the same files; change a fact in all three.
+
+```sh
+python build_cv.py --lang nl    # Ramadhan_CV_NL.pdf
+python build_cv.py --lang id    # Ramadhan_CV_ID.pdf
+python build_cv.py --lang all   # all three
+```
+
+Publication titles stay in English, as published. `--update-citations` refreshes the counts in every language folder.
+
 ## Publications
 
 [`sections/06-publications.md`](sections/06-publications.md) lists every publication. Each has a marker under its title:

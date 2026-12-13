@@ -39,6 +39,7 @@ jobs:
             DATA_BASE_URL=${{ vars.DATA_BASE_URL }}
             EE_PROJECT=${{ vars.EE_PROJECT }}
             LC_COLLECTION=${{ vars.LC_COLLECTION }}
+            SITE_URL=${{ vars.SITE_URL }}
 
       - name: Show URL
         run: echo "Deployed to ${{ steps.deploy.outputs.url }}"

@@ -3,6 +3,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useEffect, useRef, useState } from 'react';
 import type { Legend, ProjectMap as ProjectMapConfig } from '@/data/portfolio';
+import type { MapText } from '@/i18n/ui';
 
 const BASEMAPS = {
   dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
@@ -29,9 +30,11 @@ type Status = 'loading' | 'ready' | 'missing' | 'error';
 type Props = {
   slug: string;
   config: ProjectMapConfig;
+  /** Interface text in the page's language. */
+  text: MapText;
 };
 
-export default function ProjectMap({ slug, config }: Props) {
+export default function ProjectMap({ slug, config, text }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const setLayerOpacity = useRef<(value: number) => void>(() => {});
   const [status, setStatus] = useState<Status>('loading');
@@ -72,7 +75,7 @@ export default function ProjectMap({ slug, config }: Props) {
         const response = await fetch(`/api/projects/${slug}/tiles`);
         if (!response.ok) {
           const body = await response.json().catch(() => ({}));
-          throw new Error(body.error || `Tile request failed (${response.status})`);
+          throw new Error(body.error || `${text.tileFailed} (${response.status})`);
         }
         const { url } = (await response.json()) as { url: string };
         if (cancelled) return;
@@ -97,12 +100,12 @@ export default function ProjectMap({ slug, config }: Props) {
       const head = await fetch(url, { method: 'HEAD' }).catch(() => undefined);
       if (head?.status === 503) {
         setStatus('missing');
-        setMessage('The data location is not configured (DATA_BASE_URL).');
+        setMessage(text.notConfigured);
         return;
       }
       if (!head?.ok) {
         setStatus('missing');
-        setMessage('The output map has not been published yet.');
+        setMessage(text.notPublished);
         return;
       }
 
@@ -165,19 +168,19 @@ export default function ProjectMap({ slug, config }: Props) {
   return (
     <figure className='project-map'>
       <div className='map-frame'>
-        <div ref={container} className='map-canvas' aria-label={`Map: ${config.title}`} />
+        <div ref={container} className='map-canvas' aria-label={`${text.label}: ${config.title}`} />
         {status !== 'ready' && (
           <div className='map-status' role='status'>
-            {status === 'loading' && 'Loading map…'}
+            {status === 'loading' && text.loading}
             {status === 'missing' && message}
-            {status === 'error' && `The map could not be loaded: ${message}`}
+            {status === 'error' && `${text.error} ${message}`}
           </div>
         )}
         <div className='map-panel'>
           <strong>{config.title}</strong>
           <MapLegend legend={config.legend} />
           <label className='opacity'>
-            Opacity
+            {text.opacity}
             <input
               type='range'
               min={0}

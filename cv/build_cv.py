@@ -1,6 +1,8 @@
 """Build the CV as a PDF from its Markdown source.
 
     python build_cv.py                       # sections/*.md -> Ramadhan_CV.md + .pdf
+    python build_cv.py --lang nl             # sections-nl/ -> Ramadhan_CV_NL.md + .pdf
+    python build_cv.py --lang all            # English, Dutch and Indonesian
     python build_cv.py --top-publications 0  # keep every publication
     python build_cv.py --update-citations    # refresh citation counts from Crossref first
     python build_cv.py other_folder -o out.pdf
@@ -44,6 +46,13 @@ except ImportError:
     sys.exit("The markdown package is missing: pip install markdown")
 
 HERE = Path(__file__).resolve().parent
+
+# Each language has its own section folder and output name. English is the source.
+LANGUAGES = {
+    "en": ("sections", "Ramadhan_CV.pdf"),
+    "nl": ("sections-nl", "Ramadhan_CV_NL.pdf"),
+    "id": ("sections-id", "Ramadhan_CV_ID.pdf"),
+}
 
 BROWSER_PATHS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -124,14 +133,14 @@ def keep_top_publications(text: str, top: int) -> str:
     return MARKER.sub("", "".join(blocks)).replace("\n\n\n", "\n\n")
 
 
-def to_html(text: str, title: str, css: Path) -> str:
+def to_html(text: str, title: str, css: Path, lang: str = "en") -> str:
     body = markdown.markdown(
         text,
         extensions=["extra", "sane_lists"],
         output_format="html5",
     )
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
@@ -147,22 +156,8 @@ def to_html(text: str, title: str, css: Path) -> str:
 """
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("source", nargs="?", default=HERE / "sections", type=Path)
-    parser.add_argument("-o", "--output", type=Path, help="PDF path (default: Ramadhan_CV.pdf in this folder)")
-    parser.add_argument("--css", default=HERE / "style.css", type=Path)
-    parser.add_argument("--top-publications", type=int, default=5, help="most cited publications to keep; 0 keeps all")
-    parser.add_argument("--update-citations", action="store_true", help="refresh citation counts from Crossref first")
-    args = parser.parse_args()
-
-    source = args.source.resolve()
-    output = (args.output or HERE / "Ramadhan_CV.pdf").resolve()
-
-    if args.update_citations:
-        update_citations(source)
-
-    final = keep_top_publications(read_source(source), args.top_publications)
+def build(source: Path, output: Path, css: Path, top: int, lang: str) -> None:
+    final = keep_top_publications(read_source(source), top)
     md_path = output.with_suffix(".md")
     md_path.write_text(final, encoding="utf-8", newline="\n")
     print(f"Wrote {md_path}")
@@ -171,7 +166,7 @@ def main() -> None:
     # relative to it.
     html_path = HERE / (output.stem + ".html")
     html_path.write_text(
-        to_html(final, output.stem.replace("_", " "), args.css.resolve()),
+        to_html(final, output.stem.replace("_", " "), css, lang),
         encoding="utf-8",
     )
 
@@ -189,6 +184,31 @@ def main() -> None:
     if not output.exists():
         sys.exit("The browser did not write the PDF.")
     print(f"Wrote {output}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("source", nargs="?", type=Path, help="section folder or file (default: the --lang folder)")
+    parser.add_argument("-o", "--output", type=Path, help="PDF path (default: per --lang, in this folder)")
+    parser.add_argument("--lang", default="en", choices=[*LANGUAGES, "all"], help="CV language (default: en)")
+    parser.add_argument("--css", default=HERE / "style.css", type=Path)
+    parser.add_argument("--top-publications", type=int, default=5, help="most cited publications to keep; 0 keeps all")
+    parser.add_argument("--update-citations", action="store_true", help="refresh citation counts from Crossref first")
+    args = parser.parse_args()
+
+    langs = list(LANGUAGES) if args.lang == "all" else [args.lang]
+    if (args.source or args.output) and len(langs) > 1:
+        sys.exit("Give a source or output for one language at a time.")
+
+    for lang in langs:
+        folder, pdf = LANGUAGES[lang]
+        source = (args.source or HERE / folder).resolve()
+        output = (args.output or HERE / pdf).resolve()
+        # Citation counts are per DOI, so every language is refreshed.
+        if args.update_citations and lang == langs[0]:
+            for path in ([source] if args.source else [HERE / f for f, _ in LANGUAGES.values()]):
+                update_citations(path)
+        build(source, output, args.css.resolve(), args.top_publications, lang)
 
 
 if __name__ == "__main__":
