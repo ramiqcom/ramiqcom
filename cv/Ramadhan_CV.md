@@ -7,6 +7,9 @@
 **Nationality:** Indonesian | **Email:** [ramiqcom@gmail.com](mailto:ramiqcom@gmail.com) | **Website:** [github.com/ramiqcom](https://github.com/ramiqcom) | **LinkedIn:** [linkedin.com/in/ramiqcom](https://linkedin.com/in/ramiqcom) | **YouTube:** [youtube.com/@ramiqcom](https://www.youtube.com/@ramiqcom) | **Address:** Groningen, Netherlands (Home)
 {.contact}
 
+![ramiqcom](../brand/logos/ramiqcom-mark.svg)
+{.mark}
+
 </header>
 
 ## About me

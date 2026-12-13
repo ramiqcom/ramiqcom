@@ -3,10 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ProjectMap from '@/components/ProjectMap';
 import { profile, projects } from '@/data/portfolio';
-
-// Rendered per request, so DATA_BASE_URL is read from the Cloud Run
-// environment rather than frozen at build time.
-export const dynamic = 'force-dynamic';
+import Logo from '@/components/Logo';
 
 type Params = { params: { slug: string } };
 
@@ -27,14 +24,12 @@ export default function ProjectPage({ params }: Params) {
   const project = findProject(params.slug);
   if (!project) notFound();
 
-  const dataBaseUrl = process.env.DATA_BASE_URL?.replace(/\/+$/, '');
-
   return (
     <>
       <header className='site-header'>
         <nav className='container nav'>
-          <Link href='/' className='brand'>
-            {profile.name}
+          <Link href='/' className='brand' aria-label={`${profile.name}, home`}>
+            <Logo />
           </Link>
           <ul>
             <li>
@@ -61,7 +56,7 @@ export default function ProjectPage({ params }: Params) {
 
         {project.map && (
           <section className='section-tight' aria-label='Output map'>
-            <ProjectMap slug={project.slug} config={project.map} dataBaseUrl={dataBaseUrl} />
+            <ProjectMap slug={project.slug} config={project.map} />
           </section>
         )}
 

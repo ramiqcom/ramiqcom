@@ -23,7 +23,7 @@ All projects, papers, videos, and contact links live in [`src/data/portfolio.ts`
 
 Each project page has one MapLibre map of the project's output, from one of two sources (the `map` entry of a project in `portfolio.ts`):
 
-- `kind: 'cog'`: a styled Cloud Optimized GeoTIFF in a public bucket, drawn in the browser with deck.gl and [`@developmentseed/deck.gl-geotiff`](https://github.com/developmentseed/deck.gl-raster). The files are made and uploaded by the scripts in [`scripts/data/`](../../scripts/data/README.md) at the root of the repository.
+- `kind: 'cog'`: a styled Cloud Optimized GeoTIFF in a public bucket, read through the same-origin proxy `/api/data/<path>` (which forwards range requests to `DATA_BASE_URL`, so the bucket needs no CORS, and serves only the paths that project maps name), drawn in the browser with deck.gl and [`@developmentseed/deck.gl-geotiff`](https://github.com/developmentseed/deck.gl-raster). The files are made and uploaded by the scripts in [`scripts/data/`](../../scripts/data/README.md) at the root of the repository.
 - `kind: 'ee'`: Earth Engine tiles. The server builds the image in [`src/lib/ee-layers.ts`](src/lib/ee-layers.ts), and `/api/projects/<slug>/tiles` returns its XYZ tile URL, so no Earth Engine credentials reach the browser.
 
 The MapLibre web worker is copied from `node_modules` to `public/` by the `predev` and `prebuild` scripts.

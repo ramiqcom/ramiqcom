@@ -1,4 +1,4 @@
-/* Print style of the CV, close to the Europass layout. Used by build_cv.py. */
+/* Print style of the CV in the ramiqcom brand (../brand/tokens.json). Used by build_cv.py. */
 
 @page {
   size: A4;
@@ -6,10 +6,20 @@
 }
 
 :root {
-  --blue: #004a80;
-  --line: #3d8fd1;
-  --text: #222;
-  --muted: #555;
+  /* ramiqcom brand, light theme */
+  --canopy: #1f5b3a;
+  --canopy-soft: #dcefe3;
+  --flood: #1e6f9f;
+  --sediment: #a35a17;
+  --ink: #14201b;
+  --ink-muted: #4f5d56;
+  --rule: #d5dcd5;
+
+  /* Older names used below */
+  --blue: var(--canopy);
+  --line: var(--flood);
+  --text: var(--ink);
+  --muted: var(--ink-muted);
 }
 
 * {
@@ -23,14 +33,14 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Open Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'IBM Plex Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   font-size: 9.3pt;
   line-height: 1.33;
   color: var(--text);
 }
 
 a {
-  color: #1a56a8;
+  color: var(--flood);
 }
 
 p {
@@ -47,9 +57,27 @@ p {
   align-items: start;
   padding: 6mm 7mm;
   margin-bottom: 6mm;
-  background: var(--blue);
+  background: var(--canopy);
   color: #fff;
-  border-radius: 3mm;
+  border-radius: 4mm;
+  position: relative;
+}
+
+/* The ramiqcom mark, top right of the header */
+.cv-header .mark {
+  position: absolute;
+  top: 5mm;
+  right: 6mm;
+  margin: 0;
+}
+
+.cv-header .mark img {
+  width: 14mm;
+  height: 14mm;
+  display: block;
+  padding: 1.2mm;
+  background: #fff;
+  border-radius: 2mm;
 }
 
 .cv-header p:first-child {
@@ -70,6 +98,8 @@ p {
   padding-bottom: 2mm;
   font-size: 18pt;
   border-bottom: 0.4mm solid rgba(255, 255, 255, 0.45);
+  margin-right: 18mm;
+  font-weight: 600;
 }
 
 .contact {
@@ -88,7 +118,8 @@ h2 {
   padding: 0 0 1mm 4.5mm;
   position: relative;
   font-size: 11pt;
-  font-weight: 800;
+  font-weight: 600;
+  color: var(--canopy);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   border-bottom: 0.35mm solid var(--line);
@@ -102,15 +133,15 @@ h2::before {
   top: 1.6mm;
   width: 2mm;
   height: 2mm;
-  border-radius: 50%;
-  background: var(--line);
+  border-radius: 0.4mm;
+  background: var(--sediment);
 }
 
 h3 {
   margin: 4mm 0 0.5mm;
   font-size: 10pt;
-  color: #444;
-  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
   break-after: avoid;
 }
 
@@ -131,7 +162,7 @@ h2 + h3 {
 }
 
 .meta strong {
-  color: #333;
+  color: var(--ink);
 }
 
 ul {
@@ -154,7 +185,7 @@ table {
 th,
 td {
   padding: 1.5mm 2mm;
-  border-bottom: 0.3mm solid var(--line);
+  border-bottom: 0.3mm solid var(--rule);
 }
 
 th {

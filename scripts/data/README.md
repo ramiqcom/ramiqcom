@@ -24,16 +24,13 @@ All of them need `gcloud`, logged in with write access to the bucket, and GDAL 3
 
 ## Usage
 
-One-time bucket setup. It makes every object in the bucket publicly readable, so only use it for data you may publish:
+The site uses `gee-ramiqcom-bucket` (project `ee-ramiqcom`), which is already publicly readable. The website reads the files through its own `/api/data/...` route, so the bucket needs no CORS rules. `setup-bucket.sh` is only for a new bucket: it makes every object in it publicly readable, so only use it for data you may publish.
+
+Run a script from anywhere; it works in `.data-work/<slug>/` under the current folder. Set the gcloud account and project if your default is another one:
 
 ```sh
-DATA_BUCKET=my-portfolio-data ./scripts/data/setup-bucket.sh
-```
-
-Then run a script from anywhere; it works in `.data-work/<slug>/` under the current folder:
-
-```sh
-DATA_BUCKET=my-portfolio-data ./scripts/data/forest-classification-gedi.sh
+CLOUDSDK_CORE_ACCOUNT=ramiqcom@gmail.com CLOUDSDK_CORE_PROJECT=ee-ramiqcom \
+DATA_BUCKET=gee-ramiqcom-bucket ./scripts/data/forest-classification-gedi.sh
 ```
 
 `DRY_RUN=1` makes the files without uploading them. Each script lists its own options at the top.

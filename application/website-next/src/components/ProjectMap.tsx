@@ -6,6 +6,7 @@ import type { Legend, ProjectMap as ProjectMapConfig } from '@/data/portfolio';
 
 const BASEMAPS = {
   dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+  light: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
   satellite: {
     version: 8,
     sources: {
@@ -28,11 +29,9 @@ type Status = 'loading' | 'ready' | 'missing' | 'error';
 type Props = {
   slug: string;
   config: ProjectMapConfig;
-  /** Base URL of the public bucket that holds the COGs, without a trailing slash. */
-  dataBaseUrl?: string;
 };
 
-export default function ProjectMap({ slug, config, dataBaseUrl }: Props) {
+export default function ProjectMap({ slug, config }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const setLayerOpacity = useRef<(value: number) => void>(() => {});
   const [status, setStatus] = useState<Status>('loading');
@@ -52,7 +51,12 @@ export default function ProjectMap({ slug, config, dataBaseUrl }: Props) {
 
       const map = new maplibregl.Map({
         container: container.current,
-        style: BASEMAPS[config.basemap ?? 'dark'] as any,
+        // The vector basemap follows the site's light or dark theme.
+        style: (config.basemap === 'satellite'
+          ? BASEMAPS.satellite
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? BASEMAPS.dark
+            : BASEMAPS.light) as any,
         center: config.center,
         zoom: config.zoom,
         attributionControl: { compact: true, customAttribution: config.attribution },
@@ -88,13 +92,14 @@ export default function ProjectMap({ slug, config, dataBaseUrl }: Props) {
         return;
       }
 
-      if (!dataBaseUrl) {
+      // Same-origin proxy of DATA_BASE_URL (app/api/data), so no CORS is needed.
+      const url = new URL(`/api/data/${config.path}`, window.location.origin).href;
+      const head = await fetch(url, { method: 'HEAD' }).catch(() => undefined);
+      if (head?.status === 503) {
         setStatus('missing');
         setMessage('The data location is not configured (DATA_BASE_URL).');
         return;
       }
-      const url = `${dataBaseUrl}/${config.path}`;
-      const head = await fetch(url, { method: 'HEAD' }).catch(() => undefined);
       if (!head?.ok) {
         setStatus('missing');
         setMessage('The output map has not been published yet.');

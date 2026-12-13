@@ -1,10 +1,41 @@
 :root {
-  --bg: #0f1214;
-  --surface: #181c1f;
-  --border: #2a3034;
-  --text: #e8e6e3;
-  --muted: #9aa3a8;
-  --accent: #5ec2a5;
+  /* ramiqcom brand tokens (brand/tokens.json). Light is the default. */
+  color-scheme: light dark;
+  --surface: #f6f7f2;
+  --surface-raised: #ffffff;
+  --ink: #14201b;
+  --ink-muted: #4f5d56;
+  --line: #d5dcd5;
+  --canopy: #1f5b3a;
+  --canopy-soft: #dcefe3;
+  --flood: #1e6f9f;
+  --flood-soft: #ddeef7;
+  --sediment: #a35a17;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* Older names used below */
+  --bg: var(--surface);
+  --border: var(--line);
+  --text: var(--ink);
+  --muted: var(--ink-muted);
+  --accent: var(--canopy);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0e1714;
+    --surface-raised: #16221e;
+    --ink: #e8efea;
+    --ink-muted: #a3b2aa;
+    --line: #2a3833;
+    --canopy: #5dbb85;
+    --canopy-soft: #173426;
+    --flood: #5ab4e0;
+    --flood-soft: #123044;
+    --sediment: #e3a15c;
+  }
 }
 
 * {
@@ -18,7 +49,7 @@ html {
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   line-height: 1.6;
   background: var(--bg);
   color: var(--text);
@@ -78,7 +109,7 @@ ol {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(15, 18, 20, 0.9);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -103,7 +134,53 @@ ol {
 }
 
 .nav .brand {
-  font-weight: 700;
+  display: inline-flex;
+}
+
+.nav .brand:hover {
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-word {
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.logo-word span {
+  color: var(--flood);
+}
+
+.logo-haze {
+  fill: var(--canopy-soft);
+}
+
+.logo-canopy {
+  fill: var(--canopy);
+}
+
+.logo-flood {
+  fill: var(--flood);
+}
+
+.logo-ripple {
+  stroke: var(--flood-soft);
+}
+
+.logo-pixel {
+  fill: var(--sediment);
+}
+
+code,
+.data {
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
 
 .hero {
@@ -115,7 +192,7 @@ ol {
 }
 
 .eyebrow {
-  color: var(--accent);
+  color: var(--flood);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -151,7 +228,7 @@ ol {
   display: inline-block;
   padding: 0.6rem 1.2rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--text);
 }
 
@@ -163,7 +240,7 @@ ol {
 .button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #08110e;
+  color: var(--surface-raised);
   font-weight: 600;
 }
 
@@ -189,7 +266,7 @@ ol {
   padding: 0.25rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--canopy-soft);
   font-size: 0.9rem;
 }
 
@@ -209,9 +286,9 @@ ol {
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.25rem;
-  background: var(--surface);
+  background: var(--surface-raised);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   color: var(--text);
 }
 
@@ -264,7 +341,7 @@ ol {
   flex-direction: column;
   gap: 0.2rem;
   padding-left: 1rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--flood);
 }
 
 .papers a {
@@ -365,9 +442,9 @@ ol {
   position: relative;
   height: min(70vh, 560px);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--surface);
+  background: var(--surface-raised);
 }
 
 .map-canvas {
@@ -383,7 +460,7 @@ ol {
   padding: 2rem;
   text-align: center;
   color: var(--muted);
-  background: rgba(15, 18, 20, 0.6);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
   pointer-events: none;
 }
 
@@ -396,7 +473,7 @@ ol {
   gap: 0.6rem;
   padding: 0.75rem 0.9rem;
   font-size: 0.85rem;
-  background: rgba(15, 18, 20, 0.88);
+  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
   border: 1px solid var(--border);
   border-radius: 8px;
 }
@@ -422,7 +499,7 @@ ol {
   height: 14px;
   flex: none;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
 }
 
 .legend-title {

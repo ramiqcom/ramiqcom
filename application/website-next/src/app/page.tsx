@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import profileImage from '@/image/IMG_20241120_113504.jpg';
+import Logo from '@/components/Logo';
 import {
   contacts,
   links,
@@ -16,8 +17,8 @@ export default function Home() {
     <>
       <header className='site-header'>
         <nav className='container nav'>
-          <a href='#top' className='brand'>
-            {profile.name}
+          <a href='#top' className='brand' aria-label={`${profile.name}, home`}>
+            <Logo />
           </a>
           <ul>
             {navigation.map((item) => (

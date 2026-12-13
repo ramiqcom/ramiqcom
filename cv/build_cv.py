@@ -135,6 +135,7 @@ def to_html(text: str, title: str, css: Path) -> str:
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=block">
 <style>
 {css.read_text(encoding="utf-8")}
 </style>
@@ -180,6 +181,7 @@ def main() -> None:
         "--disable-gpu",
         "--no-pdf-header-footer",
         "--print-to-pdf-no-header",
+        "--virtual-time-budget=10000",  # let the web font load before printing
         f"--print-to-pdf={output}",
         html_path.as_uri(),
     ]
