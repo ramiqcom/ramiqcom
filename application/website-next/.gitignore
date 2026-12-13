@@ -35,3 +35,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Copied from maplibre-gl by the prebuild script
+/public/maplibre-gl-worker.mjs

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import profileImage from '@/image/IMG_20241120_113504.jpg';
 import {
   contacts,
@@ -79,8 +80,12 @@ export default function Home() {
           <h2>Projects</h2>
           <div className='grid'>
             {projects.map((project) => (
-              <article key={project.repo} className='card'>
-                <h3>{project.title}</h3>
+              <article key={project.slug} className='card project-card'>
+                <h3>
+                  <Link href={`/projects/${project.slug}`} className='stretched'>
+                    {project.title}
+                  </Link>
+                </h3>
                 <p>{project.description}</p>
                 <ul className='chips small'>
                   {project.tags.map((tag) => (
@@ -88,6 +93,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className='card-links'>
+                  <Link href={`/projects/${project.slug}`}>Details and map</Link>
                   {project.demo && (
                     <a href={project.demo} target='_blank' rel='noreferrer'>
                       Live demo

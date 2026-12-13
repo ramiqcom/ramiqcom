@@ -1,0 +1,5 @@
+# Working files of the data scripts
+.data-work/
+
+# CV build output
+cv/*.html

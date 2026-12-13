@@ -33,6 +33,12 @@ jobs:
           project_id: ${{ vars.GCP_PROJECT_ID }}
           source: application/website-next
           flags: --allow-unauthenticated --port=3000
+          # Project maps: the public bucket with the COGs, and Earth Engine.
+          # Earth Engine runs as the Cloud Run service account (see the app README).
+          env_vars: |-
+            DATA_BASE_URL=${{ vars.DATA_BASE_URL }}
+            EE_PROJECT=${{ vars.EE_PROJECT }}
+            LC_COLLECTION=${{ vars.LC_COLLECTION }}
 
       - name: Show URL
         run: echo "Deployed to ${{ steps.deploy.outputs.url }}"

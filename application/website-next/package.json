@@ -2,16 +2,30 @@
   "name": "ramiqcom",
   "version": "0.1.0",
   "engines": {
-    "node": "^18"
+    "node": ">=20"
   },
   "private": true,
   "scripts": {
+    "copy-maplibre-worker": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre-gl-worker.mjs')\"",
+    "predev": "npm run copy-maplibre-worker",
+    "prebuild": "npm run copy-maplibre-worker",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
+    "@deck.gl/core": "~9.4",
+    "@deck.gl/geo-layers": "~9.4",
+    "@deck.gl/layers": "~9.4",
+    "@deck.gl/mapbox": "~9.4",
+    "@deck.gl/mesh-layers": "~9.4",
+    "@developmentseed/deck.gl-geotiff": "^0.10.0",
+    "@developmentseed/deck.gl-raster": "^0.10.0",
+    "@developmentseed/morecantile": "^0.10.0",
+    "@google/earthengine": "^1.7.56",
+    "@luma.gl/core": "~9.4",
+    "@luma.gl/shadertools": "~9.4",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
@@ -19,10 +33,13 @@
     "eslint": "^8",
     "eslint-config-next": "14.2.3",
     "eslint-config-prettier": "^9.1.0",
+    "google-auth-library": "^10.9.1",
+    "maplibre-gl": "^6.22.0",
     "next": "14.2.3",
     "prettier": "^3.2.5",
     "react": "^18",
     "react-dom": "^18",
+    "server-only": "^0.0.1",
     "typescript": "^5"
   }
 }

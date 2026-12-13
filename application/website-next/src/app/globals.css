@@ -289,6 +289,168 @@ ol {
   margin-bottom: 1.5rem;
 }
 
+/* Project cards: the whole card opens the project page */
+
+.project-card {
+  position: relative;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: var(--accent);
+}
+
+.project-card h3 a {
+  color: var(--text);
+}
+
+.stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project-card .card-links a {
+  position: relative;
+  z-index: 1;
+}
+
+/* Project page */
+
+.project {
+  padding-block: 3rem 4rem;
+}
+
+.project h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.section-tight {
+  margin-top: 2.5rem;
+}
+
+.project-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+  margin-top: 3rem;
+}
+
+.project-body h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.steps {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sources {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Map */
+
+.project-map {
+  margin: 0;
+}
+
+.map-frame {
+  position: relative;
+  height: min(70vh, 560px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.map-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+  background: rgba(15, 18, 20, 0.6);
+  pointer-events: none;
+}
+
+.map-panel {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  max-width: min(280px, calc(100% - 4rem));
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.85rem;
+  background: rgba(15, 18, 20, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.project-map figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.legend {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.legend-title {
+  color: var(--muted);
+}
+
+.ramp {
+  display: block;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.ramp-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.opacity {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--muted);
+}
+
+.opacity input {
+  accent-color: var(--accent);
+}
+
 @media (max-width: 720px) {
   .hero {
     grid-template-columns: 1fr;
@@ -301,7 +463,8 @@ ol {
     height: 160px;
   }
 
-  .about {
+  .about,
+  .project-body {
     grid-template-columns: 1fr;
   }
 
