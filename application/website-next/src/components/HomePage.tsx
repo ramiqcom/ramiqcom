@@ -18,11 +18,11 @@ export default function HomePage({ locale }: { locale: Locale }) {
   const projects = getProjects(locale);
   const navigation = [
     { label: t.nav.about, href: '#about' },
-    { label: t.nav.background, href: '#background' },
     { label: t.nav.personal, href: '#personal' },
     { label: t.nav.projects, href: '#projects' },
     { label: t.nav.research, href: '#research' },
     { label: t.nav.videos, href: '#videos' },
+    { label: t.nav.background, href: '#background' },
     { label: t.nav.contact, href: '#contact' },
   ];
 
@@ -91,23 +91,6 @@ export default function HomePage({ locale }: { locale: Locale }) {
               ))}
             </ul>
           </div>
-        </section>
-
-        <section id='background' className='container section'>
-          <h2>{t.nav.background}</h2>
-          <p className='lead'>{backgroundIntro[locale]}</p>
-          <ol className='places'>
-            {places.map((place) => (
-              <li key={place.name} className='place'>
-                <div className='place-text'>
-                  <p className='eyebrow'>{place.stage[locale]}</p>
-                  <h3>{place.name}</h3>
-                  <p className='muted'>{place.area[locale]}</p>
-                </div>
-                <PlaceMap coordinates={place.coordinates} zoom={place.zoom} label={t.mapOf(place.name)} />
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section id='personal' className='container section'>
@@ -242,6 +225,23 @@ export default function HomePage({ locale }: { locale: Locale }) {
             </a>
             .
           </p>
+        </section>
+
+        <section id='background' className='container section'>
+          <h2>{t.nav.background}</h2>
+          <p className='lead'>{backgroundIntro[locale]}</p>
+          <ol className='places'>
+            {places.map((place) => (
+              <li key={place.name} className='place'>
+                <div className='place-text'>
+                  <p className='eyebrow'>{place.stage[locale]}</p>
+                  <h3>{place.name}</h3>
+                  <p className='muted'>{place.area[locale]}</p>
+                </div>
+                <PlaceMap coordinates={place.coordinates} zoom={place.zoom} label={t.mapOf(place.name)} />
+              </li>
+            ))}
+          </ol>
         </section>
       </main>
 
