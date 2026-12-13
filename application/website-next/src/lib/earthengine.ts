@@ -103,12 +103,18 @@ export function authenticate(ms = TIMEOUT_MS): Promise<void> {
       .catch((error: Error) => callback({ error: error.message }));
   });
 
-  const promise = new Promise<void>((resolve, reject) => {
-    ee.data.refreshAuthToken(
-      () => resolve(),
-      (error: string) => reject(new Error(`Earth Engine authentication: ${error}`)),
-    );
-  });
+  // ee.data.refreshAuthToken does nothing, and calls neither callback, until an
+  // OAuth client ID is set. So fetch the first token here and pass it with
+  // setAuthToken. Its client ID is only a label on the server, but it must be
+  // non-empty: it is what lets the library call the refresher above before
+  // the token expires.
+  const promise = auth.getAccessToken().then(
+    (token) =>
+      new Promise<void>((resolve, reject) => {
+        if (!token) return reject(new Error('Earth Engine authentication: no access token returned'));
+        ee.data.setAuthToken('ramiqcom-server', 'Bearer', token, 3600, [], () => resolve(), false);
+      }),
+  );
   return withTimeout(promise, 'authentication', ms);
 }
 

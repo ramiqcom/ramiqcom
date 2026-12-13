@@ -86,12 +86,12 @@ export const politics: {
       },
     },
     {
-      name: 'GroenLinks-PvdA',
+      name: 'Progressief Nederland (PRO)',
       where: { en: 'Netherlands', nl: 'Nederland', id: 'Belanda' },
       note: {
-        en: 'Green and social democratic: climate action together with fair work and public services.',
-        nl: 'Groen en sociaaldemocratisch: klimaatbeleid samen met eerlijk werk en publieke voorzieningen.',
-        id: 'Hijau dan sosial demokrat: aksi iklim bersama pekerjaan yang adil dan layanan publik.',
+        en: 'Formerly GroenLinks-PvdA. Green and social democratic: climate action together with fair work and public services.',
+        nl: 'Voorheen GroenLinks-PvdA. Groen en sociaaldemocratisch: klimaatbeleid samen met eerlijk werk en publieke voorzieningen.',
+        id: 'Sebelumnya GroenLinks-PvdA. Hijau dan sosial demokrat: aksi iklim bersama pekerjaan yang adil dan layanan publik.',
       },
     },
     {
