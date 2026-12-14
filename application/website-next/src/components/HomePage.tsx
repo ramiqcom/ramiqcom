@@ -7,6 +7,7 @@ import Logo from '@/components/Logo';
 import PersonalTabs from '@/components/PersonalTabs';
 import PlaceTimeline from '@/components/PlaceTimeline';
 import { backgroundIntro, places } from '@/data/background';
+import { partners } from '@/data/partners';
 import { books, politics } from '@/data/personal';
 import { contacts, links, papers, videos } from '@/data/portfolio';
 
@@ -97,6 +98,23 @@ export default function HomePage({ locale }: { locale: Locale }) {
             <a className='button primary' href={`${emailHref}?subject=${encodeURIComponent(t.hire.subject)}`}>
               {t.hire.cta}
             </a>
+          </div>
+          <div className='partners'>
+            <p className='eyebrow'>{t.hire.workedWith}</p>
+            <ul>
+              {partners.map((partner) => (
+                <li key={partner.name}>
+                  <a href={partner.url} target='_blank' rel='noreferrer' title={partner.name}>
+                    {partner.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={partner.logo} alt={partner.name} loading='lazy' />
+                    ) : (
+                      <span>{partner.name}</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

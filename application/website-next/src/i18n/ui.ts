@@ -28,7 +28,8 @@ const ui = {
     hire: {
       title: 'Available for consulting and services',
       text: 'I take on consulting and service work in these areas. Tell me about your project.',
-      topics: ['GIS', 'Remote sensing', 'Mapping', 'Databases', 'Web development'],
+      topics: ['GIS', 'Remote sensing', 'Mapping', 'Forestry', 'Biomass', 'Natural hazards', 'Databases', 'Web development'],
+      workedWith: 'Worked with',
       cta: 'Email me about a project',
       subject: 'Consulting enquiry',
     },
@@ -79,7 +80,8 @@ const ui = {
     hire: {
       title: 'Beschikbaar voor advies en diensten',
       text: 'Ik neem advieswerk en opdrachten aan op deze gebieden. Vertel me over uw project.',
-      topics: ['GIS', 'Remote sensing', 'Kartering', 'Databases', 'Webontwikkeling'],
+      topics: ['GIS', 'Remote sensing', 'Kartering', 'Bosbouw', 'Biomassa', "Natuurrisico's", 'Databases', 'Webontwikkeling'],
+      workedWith: 'Samengewerkt met',
       cta: 'Mail me over een project',
       subject: 'Adviesaanvraag',
     },
@@ -130,7 +132,8 @@ const ui = {
     hire: {
       title: 'Tersedia untuk konsultasi dan jasa',
       text: 'Saya menerima pekerjaan konsultasi dan jasa di bidang berikut. Ceritakan proyek Anda.',
-      topics: ['GIS', 'Penginderaan jauh', 'Pemetaan', 'Basis data', 'Pengembangan web'],
+      topics: ['GIS', 'Penginderaan jauh', 'Pemetaan', 'Kehutanan', 'Biomassa', 'Bencana alam', 'Basis data', 'Pengembangan web'],
+      workedWith: 'Pernah bekerja sama dengan',
       cta: 'Kirim email tentang proyek',
       subject: 'Permintaan konsultasi',
     },

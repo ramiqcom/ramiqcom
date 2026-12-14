@@ -591,6 +591,48 @@ code,
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
+/* Logos of organisations and projects, on light tiles so every logo reads in both colour schemes */
+.partners {
+  flex-basis: 100%;
+}
+.partners .eyebrow {
+  margin: 0 0 0.75rem;
+}
+.partners ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.partners a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.partners a:hover,
+.partners a:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.partners img {
+  /* Fill the tile, so small intrinsic sizes (HALO's SVG is 25 by 18) scale up too. */
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* Project cards: the whole card opens the project page */
 
 .project-card {
