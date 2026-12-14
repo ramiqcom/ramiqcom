@@ -1,12 +1,33 @@
 'use client';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
-import type { Map as MapLibreMap, Marker } from 'maplibre-gl';
+import type { Map as MapLibreMap, Marker, StyleSpecification } from 'maplibre-gl';
 import { useEffect, useRef, useState } from 'react';
 
-const STYLES = {
-  dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
-  light: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
+
+/** Esri World Imagery with Esri's place-name and boundary overlay. No API key needed. */
+const SATELLITE: StyleSpecification = {
+  version: 8,
+  sources: {
+    imagery: {
+      type: 'raster',
+      tiles: [`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`],
+      tileSize: 256,
+      maxzoom: 19,
+      attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+    },
+    labels: {
+      type: 'raster',
+      tiles: [`${ESRI}/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}`],
+      tileSize: 256,
+      maxzoom: 19,
+    },
+  },
+  layers: [
+    { id: 'imagery', type: 'raster', source: 'imagery' },
+    { id: 'labels', type: 'raster', source: 'labels' },
+  ],
 };
 
 export type TimelineStep = {
@@ -45,11 +66,10 @@ export default function PlaceTimeline({ steps }: Props) {
       const maplibregl = await import('maplibre-gl');
       maplibregl.setWorkerUrl(new URL('/maplibre-gl-worker.mjs', window.location.origin).href);
       if (cancelled || !element) return;
-      const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       const first = steps[activeRef.current];
       const map = new maplibregl.Map({
         container: element,
-        style: dark ? STYLES.dark : STYLES.light,
+        style: SATELLITE,
         center: first.coordinates,
         zoom: first.zoom,
         cooperativeGestures: true,
@@ -69,9 +89,10 @@ export default function PlaceTimeline({ steps }: Props) {
           type: 'line',
           source: 'route',
           paint: {
-            'line-color': dark ? '#5dbb85' : '#1f5b3a',
-            'line-width': 1.5,
-            'line-opacity': 0.6,
+            // Light brand green reads well on imagery in both colour schemes.
+            'line-color': '#5dbb85',
+            'line-width': 2,
+            'line-opacity': 0.85,
             'line-dasharray': [2, 2],
           },
         });

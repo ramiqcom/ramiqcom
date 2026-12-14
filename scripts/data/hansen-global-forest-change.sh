@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Publishes the forest loss year map of the Hansen Global Forest Change project.
 #
-# Reads the public Hansen GFC 2023 v1.11 COGs that the project made, over a
-# bounding box, and uploads the result. Nothing needs to be downloaded first.
+# Reads public Hansen GFC 2025 v1.13 COGs over a bounding box and uploads the
+# result. Nothing needs to be downloaded first.
 #
 # Usage: DATA_BUCKET=my-portfolio-data ./hansen-global-forest-change.sh
 # Options (environment variables):
@@ -15,7 +15,8 @@ SLUG=hansen-global-forest-change
 NAME=hansen_lossyear_borneo
 BBOX="${BBOX:-110.0 -3.5 116.0 1.0}"
 RESOLUTION="${RESOLUTION:-0.0005}"
-SOURCE_PREFIX=https://storage.googleapis.com/gee-ramiqcom-bucket/cog_catalog/hansen_gfc/GFC-2023-v1.11/Hansen_GFC-2023-v1.11
+# One COG per 10 by 10 degree tile: <SOURCE_DIR>/lossyear/<tile id>.tif
+SOURCE_DIR=https://storage.googleapis.com/s4g-green-finance-bucket/data/cog/hansen/GFC-2025-v1.13
 
 read -r west south east north <<<"$BBOX"
 
@@ -37,7 +38,7 @@ enter_work_dir "$SLUG"
 
 urls=()
 for id in $(tile_ids); do
-  urls+=("/vsicurl/${SOURCE_PREFIX}_lossyear_${id}.tif")
+  urls+=("/vsicurl/${SOURCE_DIR}/lossyear/${id}.tif")
 done
 log "Tiles: ${urls[*]}"
 
@@ -46,9 +47,8 @@ gdal gdalbuildvrt -te "$west" "$south" "$east" "$north" -tr "$RESOLUTION" "$RESO
 
 make_data_cog lossyear.vrt "$NAME.tif"
 
-# Loss year: 1 = 2001. The palette of the project's web map. The files are
-# named GFC-2023-v1.11 (loss to 2023), but sampled tiles hold values up to 25,
-# so the ramp runs to 25 to draw every pixel.
+# Loss year: 1 = 2001, 25 = 2025, the last year of GFC 2025 v1.13.
+# The palette of the project's web map.
 cat >lossyear_colors.txt <<'EOF'
 nv 0 0 0 0
 0 0 0 0 0

@@ -370,9 +370,9 @@ export const projects: Project[] = [
     tools: ['TypeScript', 'Node.js', 'Fastify', 'GDAL', 'Next.js', 'React', 'MapLibre GL JS', 'Chart.js', 'Docker', 'Cloud Run'],
     data: [
       {
-        name: 'Global Forest Change',
+        name: 'Global Forest Change 2000-2025 v1.13',
         provider: 'Hansen, Potapov, Moore, Hancher et al., University of Maryland',
-        url: 'https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11/download.html',
+        url: 'https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html',
       },
     ],
     map: {
@@ -380,18 +380,18 @@ export const projects: Project[] = [
       path: 'hansen-global-forest-change/hansen_lossyear_borneo_visual.tif',
       title: 'Year of forest loss',
       caption:
-        'Year of tree cover loss in southern and central Borneo (110° to 116° E, 3.5° S to 1° N), read from the COGs of the project at about 55 m.',
+        'Year of tree cover loss in southern and central Borneo (110° to 116° E, 3.5° S to 1° N), from Global Forest Change 2025 v1.13 at about 55 m.',
       legend: {
         type: 'continuous',
         title: 'Year of loss',
         colors: ['#ffffe0', '#ffd700', '#ffa500', '#ff4500', '#ff0000', '#b22222'],
         min: '2001',
-        max: 'Latest',
+        max: '2025',
       },
       center: [113, -1.25],
       zoom: 6,
       fitToData: true,
-      attribution: 'Forest change: Hansen et al., UMD',
+      attribution: 'Source: Hansen/UMD/Google/USGS/NASA',
     },
   },
   {

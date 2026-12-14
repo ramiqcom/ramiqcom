@@ -230,16 +230,15 @@ const id: PortfolioText = {
       ],
       data: [
         {
-          name: 'Global Forest Change',
+          name: 'Global Forest Change 2000-2025 v1.13',
           provider: 'Hansen, Potapov, Moore, Hancher dkk., University of Maryland',
         },
       ],
       map: {
         title: 'Tahun kehilangan hutan',
         caption:
-          'Tahun kehilangan tutupan pohon di Kalimantan bagian selatan dan tengah (110° hingga 116° BT, 3,5° LS hingga 1° LU), dibaca dari COG proyek ini pada resolusi sekitar 55 m.',
+          'Tahun kehilangan tutupan pohon di Kalimantan bagian selatan dan tengah (110° hingga 116° BT, 3,5° LS hingga 1° LU), dari Global Forest Change 2025 v1.13 pada resolusi sekitar 55 m.',
         legendTitle: 'Tahun kehilangan',
-        legendMax: 'Terbaru',
       },
     },
     'deep-learning-lc-unet': {

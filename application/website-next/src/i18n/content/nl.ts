@@ -227,16 +227,15 @@ const nl: PortfolioText = {
       ],
       data: [
         {
-          name: 'Global Forest Change',
+          name: 'Global Forest Change 2000-2025 v1.13',
           provider: 'Hansen, Potapov, Moore, Hancher et al., University of Maryland',
         },
       ],
       map: {
         title: 'Jaar van bosverlies',
         caption:
-          'Jaar van verlies van boombedekking in zuidelijk en centraal Borneo (110° tot 116° OL, 3,5° ZB tot 1° NB), gelezen uit de COG\'s van het project op ongeveer 55 m.',
+          'Jaar van verlies van boombedekking in zuidelijk en centraal Borneo (110° tot 116° OL, 3,5° ZB tot 1° NB), uit Global Forest Change 2025 v1.13 op ongeveer 55 m.',
         legendTitle: 'Jaar van verlies',
-        legendMax: 'Meest recent',
       },
     },
     'deep-learning-lc-unet': {
