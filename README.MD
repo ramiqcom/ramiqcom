@@ -4,6 +4,8 @@ I'm a GeoAI & Earth Observation Engineer at [Space4Good](https://space4good.com)
 
 My work combines satellite imagery and open-source geospatial tools, including Python, Google Earth Engine, GDAL, and web mapping.
 
+🌐 **Website: [ramiqcom.xyz](https://ramiqcom.xyz)**, with my projects and their maps, research, videos and CV. I'm available for consulting in GIS, remote sensing, mapping, forestry, biomass, natural hazards, databases and web development.
+
 ## Recent projects
 
 - [Tree crown delineation from Meta canopy height](https://github.com/ramiqcom/meta-crown-delineation): a notebook that delineates individual tree crowns and treetops from Meta's global 1 m canopy height map with a marker-controlled watershed.
@@ -34,4 +36,4 @@ Browse the [YouTube channel](https://www.youtube.com/@ramiqcom) for more remote 
 
 ## Find me elsewhere
 
-[GitHub](https://github.com/ramiqcom) · [YouTube](https://www.youtube.com/@ramiqcom) · [LinkedIn](https://www.linkedin.com/in/ramiqcom) · [Google Scholar](https://scholar.google.com/citations?user=TAZp-ggAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0006-9501-9071)
+[Website](https://ramiqcom.xyz) · [GitHub](https://github.com/ramiqcom) · [YouTube](https://www.youtube.com/@ramiqcom) · [LinkedIn](https://www.linkedin.com/in/ramiqcom) · [Google Scholar](https://scholar.google.com/citations?user=TAZp-ggAAAAJ&hl=en) · [ORCID](https://orcid.org/0009-0006-9501-9071)

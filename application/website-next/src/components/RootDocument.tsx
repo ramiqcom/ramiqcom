@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import type { Locale } from '@/i18n/types';
 import { alternates, getUi } from '@/i18n/ui';
+import { SITE_URL } from '@/lib/site';
 import '@/app/globals.css';
 
 // Brand type: IBM Plex Sans for text, IBM Plex Mono for data. Self-hosted by
@@ -22,7 +23,7 @@ const mono = IBM_Plex_Mono({
 export function siteMetadata(locale: Locale): Metadata {
   const t = getUi(locale);
   return {
-    metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+    metadataBase: new URL(SITE_URL),
     title: t.metaTitle,
     description: t.metaDescription,
     alternates: alternates(locale),

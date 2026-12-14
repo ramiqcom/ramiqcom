@@ -179,12 +179,8 @@ export function localePath(locale: Locale, path = '/'): string {
   return path === '/' ? `/${locale}` : `/${locale}${path}`;
 }
 
-/**
- * Canonical and hreflang links of a page, for metadata. Only with SITE_URL set
- * (the site's public origin), because Next.js needs it to make them absolute.
- */
+/** Canonical and hreflang links of a page, for metadata. Made absolute with metadataBase (src/lib/site.ts). */
 export function alternates(locale: Locale, path = '/') {
-  if (!process.env.SITE_URL) return undefined;
   return {
     canonical: localePath(locale, path),
     languages: {
