@@ -69,6 +69,9 @@ export default function HomePage({ locale }: { locale: Locale }) {
               <a className='button' href='#research'>
                 {t.readResearch}
               </a>
+              <a className='button' href={t.cvUrl} target='_blank' rel='noreferrer'>
+                {t.downloadCv}
+              </a>
             </div>
           </div>
           <Image

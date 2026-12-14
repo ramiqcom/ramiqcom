@@ -60,6 +60,18 @@ export const places: Place[] = [
     zoom: 15,
   },
   {
+    stage: { en: 'Exchange programme', nl: 'Uitwisselingsprogramma', id: 'Program pertukaran' },
+    name: 'ITC Faculty of Geo-Information Science and Earth Observation, University of Twente',
+    // Address from the CV: ITC's building at Hengelosestraat 99 at the time of the exchange.
+    area: {
+      en: 'HTHT minor in GIS and Earth Observation, Sep 2021 to Feb 2022 · Enschede, the Netherlands',
+      nl: 'HTHT-minor GIS and Earth Observation, sep 2021 tot feb 2022 · Enschede, Nederland',
+      id: 'Minor HTHT GIS and Earth Observation, Sep 2021 hingga Feb 2022 · Enschede, Belanda',
+    },
+    coordinates: [6.8860154, 52.2238315],
+    zoom: 15,
+  },
+  {
     stage: { en: 'Where I live', nl: 'Waar ik woon', id: 'Tempat tinggal' },
     name: 'Groningen',
     area: { en: 'Groningen, the Netherlands', nl: 'Groningen, Nederland', id: 'Groningen, Belanda' },
