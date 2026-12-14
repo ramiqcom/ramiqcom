@@ -8,7 +8,9 @@ import PersonalTabs from '@/components/PersonalTabs';
 import PlaceTimeline from '@/components/PlaceTimeline';
 import { backgroundIntro, places } from '@/data/background';
 import { books, politics } from '@/data/personal';
-import { links, papers, videos } from '@/data/portfolio';
+import { contacts, links, papers, videos } from '@/data/portfolio';
+
+const emailHref = contacts.find((contact) => contact.label === 'Email')!.href;
 import { getProfile, getProjects } from '@/i18n/portfolio';
 import type { Locale } from '@/i18n/types';
 import { getUi, localePath } from '@/i18n/ui';
@@ -81,6 +83,21 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <section id='contact' className='container contact'>
           <h2>{t.getInTouch}</h2>
           <ContactLinks />
+          <div className='hire'>
+            <p className='hire-title'>
+              <span className='hire-dot' aria-hidden='true' />
+              {t.hire.title}
+            </p>
+            <p className='muted'>{t.hire.text}</p>
+            <ul className='chips'>
+              {t.hire.topics.map((topic) => (
+                <li key={topic}>{topic}</li>
+              ))}
+            </ul>
+            <a className='button primary' href={`${emailHref}?subject=${encodeURIComponent(t.hire.subject)}`}>
+              {t.hire.cta}
+            </a>
+          </div>
         </section>
 
         <section id='about' className='container section'>

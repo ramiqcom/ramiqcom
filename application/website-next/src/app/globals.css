@@ -548,6 +548,49 @@ code,
   background: var(--canopy-soft);
 }
 
+/* Availability for consulting, inside the contact section */
+.hire {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--canopy-soft);
+}
+.hire p {
+  margin: 0;
+}
+.hire-title {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.hire .muted {
+  flex-basis: 100%;
+}
+.hire .chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1 1 auto;
+}
+.hire .chips li {
+  background: var(--surface);
+}
+.hire-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
 /* Project cards: the whole card opens the project page */
 
 .project-card {
